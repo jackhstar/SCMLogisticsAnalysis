@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계층에서 지능으로 — 잭 도시의 조직 실험</title>
+<style>
+  @page { size: 297mm 167mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "NanumBarunGothic", "맑은 고딕", "Malgun Gothic", sans-serif;
+    background: #E9EBEF; color: #1A1A1A; -webkit-font-smoothing: antialiased;
+  }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 12px; }
+  .slide {
+    width: 1120px; height: 630px; background: #FFFFFF; position: relative;
+    padding: 26px 38px 30px 38px; display: flex; flex-direction: column;
+    box-shadow: 0 2px 14px rgba(0,0,0,.14); border: 1px solid #D5D8DE;
+  }
+  .eyebrow { font-size: 13px; color: #6B7280; letter-spacing: .4px; margin-bottom: 6px; }
+  h1 { font-size: 25.5px; color: #1F3864; font-weight: 800; line-height: 1.25; letter-spacing: -.5px; }
+  .lead { margin-top: 8px; font-size: 13.6px; line-height: 1.6; color: #1F3864; }
+  .lead .b2 { display: block; color: #333; font-weight: 400; }
+  .lead .wd { font-family: "Wingdings", serif; margin-right: 6px; }
+  .body { flex: 1; min-height: 0; display: flex; gap: 18px; margin-top: 14px; }
+  .col { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .card { border: 1px solid #C9CDD6; padding: 11px 14px; }
+  .grow { flex: 1; }
+  .card h3 { font-size: 13.4px; font-weight: 800; color: #1F3864; margin-bottom: 7px; }
+  ul { list-style: none; }
+  li { font-size: 12.4px; line-height: 1.5; padding-left: 13px; position: relative; margin-bottom: 5px; }
+  li::before { content: "·"; position: absolute; left: 3px; color: #1F3864; font-weight: 800; }
+  li:last-child { margin-bottom: 0; }
+  .num { font-weight: 800; color: #1F3864; }
+  .warn { color: #C00000; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #1F3864; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 5px 8px; text-align: left; border: 1px solid #1F3864; }
+  td { font-size: 11.9px; padding: 5px 8px; border: 1px solid #C9CDD6; line-height: 1.45; vertical-align: top; }
+  td.k { font-weight: 700; color: #1F3864; width: 28%; background: #F4F6FA; }
+  .stat { display: flex; gap: 10px; }
+  .stat div { flex: 1; border: 1px solid #C9CDD6; padding: 8px 6px; text-align: center; }
+  .stat .v { font-size: 20px; font-weight: 800; color: #1F3864; line-height: 1.1; }
+  .stat .l { font-size: 11.2px; color: #555; margin-top: 4px; line-height: 1.35; }
+  .box { background: #FFF2CC; border: 1px solid #BF9000; padding: 11px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .box p { font-size: 12.8px; font-weight: 700; color: #1F3864; line-height: 1.55; }
+  .box p + p { margin-top: 5px; }
+  .foot { margin-top: 10px; border-top: 1px solid #D5D8DE; padding-top: 7px; font-size: 9.8px; color: #666; line-height: 1.5; }
+  .pg { position: absolute; right: 38px; bottom: 11px; font-size: 10.5px; color: #8A8F98; }
+  .flow { display: flex; flex-direction: column-reverse; gap: 6px; }
+  .layer { border: 1px solid #C9CDD6; padding: 7px 11px; display: flex; align-items: baseline; gap: 9px; }
+  .layer .t { font-size: 12.2px; font-weight: 800; color: #1F3864; min-width: 92px; }
+  .layer .d { font-size: 11.4px; color: #333; line-height: 1.4; }
+  .layer.hi { background: #FFF2CC; border-color: #BF9000; }
+  @media print {
+    body { background: #FFFFFF; }
+    .deck { gap: 0; padding: 0; }
+    .slide { box-shadow: none; border: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ── 1장 ────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eyebrow">참고자료 | AI와 조직설계</div>
+  <h1>“계층에서 지능으로” — 관리자를 AI로 대체한 블록(Block)의 실험</h1>
+  <p class="lead">
+    잭 도시는 감원 직후 세쿼이아캐피탈 로엘로프 보타와 조직론 논문을 공동 발표했다<br>
+    <span class="b2"><span class="wd">§</span> 논지: 2,000년간 계층이 필요했던 이유는 “인간의 인지 한계”였고, 그 역할을 이제 AI가 대신한다</span>
+  </p>
+
+  <div class="body">
+    <div class="col">
+      <div class="card">
+        <h3>원문 출처</h3>
+        <table>
+          <tr><td class="k">제목</td><td>From Hierarchy to Intelligence<br>(계층에서 지능으로)</td></tr>
+          <tr><td class="k">저자</td><td>Roelof Botha(세쿼이아캐피탈 전 대표) · Jack Dorsey(블록 CEO, 트위터 공동창업자)</td></tr>
+          <tr><td class="k">발행</td><td>Sequoia Capital, 2026. 3. 31.</td></tr>
+          <tr><td class="k">링크</td><td>sequoiacap.com/article/<br>from-hierarchy-to-intelligence</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>무엇을 했나</h3>
+        <ul>
+          <li>전 직원의 <span class="num">약 40%(4,000여 명)</span>를 감원하고 그 자리를 AI 에이전트<sup>주1</sup>로 채움</li>
+          <li>직원 수 5,477명(2020) → 11,372명(2024)으로 늘어난 인원을 대부분 되돌린 규모</li>
+          <li>현재 최대 <span class="num">5단계</span>인 관리 계층을 2026년 내 <span class="num">2~3단계</span>로 축소, 중간관리자 직위를 순차 폐지</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h3>왜 “위기 대응”이 아닌가</h3>
+        <div class="stat">
+          <div><div class="v">+17%</div><div class="l">2025년 총이익<br>(전년 대비)</div></div>
+          <div><div class="v">+33%</div><div class="l">캐시앱 부문<br>총이익 증가</div></div>
+          <div><div class="v">+20%</div><div class="l">발표 직후<br>주가 상승</div></div>
+        </div>
+        <ul style="margin-top:10px">
+          <li>잭 도시: “어려움에 처해서 내린 결정이 아니다. 사업은 아주 잘되고 있다”</li>
+          <li>목표는 <span class="num">직원 1인당 총이익 50만 달러 → 200만 달러(4배)</span> — 비용 절감이 아니라 생산성 가설의 검증</li>
+        </ul>
+      </div>
+      <div class="box grow">
+        <p>핵심 주장 : 한 사람이 통제 가능한 조직 규모는 약 8명이며, 그 한계 때문에 계층이 생겼다.</p>
+        <p>정보의 전달·조율을 AI가 대신하면 계층의 존재 이유 자체가 사라진다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    주1) AI 에이전트 : 사람이 매번 지시하지 않아도 목표를 받아 스스로 자료를 찾고 판단·실행까지 수행하는 AI 프로그램.<br>
+    출처 : Botha·Dorsey, 「From Hierarchy to Intelligence」(Sequoia Capital, 2026.3.31) / 타임즈 영상 「AI가 조직의 중심, 사람은 가장자리에서 일한다」
+  </div>
+  <div class="pg">1</div>
+</section>
+
+<!-- ── 2장 ────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eyebrow">참고자료 | AI와 조직설계</div>
+  <h1>지능형 조직의 4계층과 사람의 3가지 역할, 그리고 남은 의문</h1>
+  <p class="lead">
+    계층을 걷어낸 자리에는 AI가, 사람은 AI가 못하는 일만 맡는 구조다<br>
+    <span class="b2"><span class="wd">§</span> 다만 이것은 아직 “설계도”이며, 조직 운영의 핵심인 회사 월드 모델<sup>주2</sup>은 구축 중이다</span>
+  </p>
+
+  <div class="body">
+    <div class="col">
+      <div class="card">
+        <h3>조직을 구성하는 4계층 (아래 → 위)</h3>
+        <div class="flow">
+          <div class="layer"><span class="t">① 역량</span><span class="d">결제·대출·카드발급 등 회사가 가진 기본 기능</span></div>
+          <div class="layer hi"><span class="t">② 월드 모델</span><span class="d">회사 모델(의사결정·우선순위·진행상황) + 고객 모델(거래 데이터로 재무 상태 예측)</span></div>
+          <div class="layer"><span class="t">③ 지능 계층</span><span class="d">역량과 모델을 조합해 고객에게 필요한 것을 먼저 제안</span></div>
+          <div class="layer"><span class="t">④ 인터페이스</span><span class="d">스퀘어·캐시앱 등 고객 접점 — “전달 창구일 뿐”</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <p>기존 계층 구조는 ‘말 전하기 게임’ — 전달 과정에서 정보가 새고 시간이 늘어진다.</p>
+        <p>새 조직은 구성원 모두가 같은 실시간 지도(월드 모델)를 보고 있는 상태에 가깝다.</p>
+        <p>“판단은 AI와 시스템이 하고, 사람은 가장자리에서 일한다” — 사람의 몫은 직관·윤리적 판단·신뢰 관계로 좁혀진다.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h3>사람에게 남는 3가지 역할</h3>
+        <table>
+          <tr><th style="width:30%">역할</th><th>하는 일 / 무엇이 달라지나</th></tr>
+          <tr><td class="k">개별 기여자<br>(IC)</td><td>4계층을 실제로 만드는 전문가. 월드 모델이 맥락을 주므로 <b>지시를 기다리지 않고 스스로 결정</b></td></tr>
+          <tr><td class="k">임시 담당자<br>(DRI)</td><td>부서를 가로지르는 문제 하나를 통째로 책임. <b>협의 없이 자원을 동원</b>하고 해결되면 그 자리는 소멸</td></tr>
+          <tr><td class="k">플레이어<br>코치</td><td>관리자를 대체. <b>직접 실무를 하면서</b> 사람의 성장에 투자. 보고·조율 회의는 하지 않음</td></tr>
+        </table>
+      </div>
+      <div class="card grow">
+        <h3 class="warn" style="color:#C00000">함께 볼 반론</h3>
+        <ul>
+          <li class="warn">회사 월드 모델은 아직 구축 중 — 이번 감원을 “AI가 조직을 재설계한 결과”로 보기엔 이르다</li>
+          <li>인건비가 <b>AI 운영비로 옮겨갈 뿐</b>이라는 지적(콜센터 대체만으로 연 1.5만~2만 달러 운영비 발생)</li>
+          <li>자포스 홀라크라시, 깃허브·미디엄의 무관리자 조직은 <b>조율 실패</b> — 도시는 그 공백을 AI로 메우겠다는 것</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    주2) 월드 모델(World Model) : 조직과 고객에게서 쌓이는 문서·메시지·거래 데이터를 AI가 계속 읽어 현재 상태를 파악하고 앞일을 예측하도록 만든 모델. 과거 관리자가 제공하던 “맥락”을 대신한다.<br>
+    출처 : Botha·Dorsey, 「From Hierarchy to Intelligence」(Sequoia Capital, 2026.3.31) / 타임즈 영상 「AI가 조직의 중심, 사람은 가장자리에서 일한다」
+  </div>
+  <div class="pg">2</div>
+</section>
+
+</div>
+</body>
+</html>
